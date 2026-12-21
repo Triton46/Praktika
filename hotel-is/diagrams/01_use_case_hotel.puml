@@ -1,0 +1,45 @@
+@startuml
+title Варианты использования информационной системы гостиницы
+
+left to right direction
+
+actor "Гость" as Guest
+actor "Администратор" as Admin
+actor "Менеджер" as Manager
+actor "Служба уборки" as Cleaner
+actor "Руководитель" as Head
+
+rectangle "Информационная система гостиницы" {
+  usecase "Проверить доступность\nномеров на даты" as UC1
+  usecase "Создать бронирование" as UC2
+  usecase "Зарегистрировать гостя\n(заселение)" as UC3
+  usecase "Оформить выселение" as UC4
+  usecase "Продлить проживание" as UC5
+  usecase "Переселить гостя" as UC6
+  usecase "Отменить бронирование" as UC7
+  usecase "Учесть дополнительные\nуслуги" as UC8
+  usecase "Рассчитать стоимость\nпроживания" as UC9
+  usecase "Обновить статус номера\nи уборку" as UC10
+  usecase "Сформировать отчёты" as UC11
+  usecase "Управлять пользователями\nи ролями" as UC12
+}
+
+Guest --> UC1
+Guest --> UC2
+Manager --> UC1
+Manager --> UC2
+Manager --> UC5
+Manager --> UC6
+Manager --> UC7
+Admin --> UC3
+Admin --> UC4
+Admin --> UC10
+Admin --> UC12
+Cleaner --> UC10
+Head --> UC11
+UC2 ..> UC9 : include
+UC3 ..> UC9 : include
+UC8 ..> UC9 : include
+UC2 ..> UC10 : include
+UC4 ..> UC10 : include
+@enduml

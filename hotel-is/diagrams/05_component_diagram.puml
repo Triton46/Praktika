@@ -1,0 +1,41 @@
+@startuml
+title Компонентная диаграмма взаимодействия модулей
+
+[Пользовательский\nинтерфейс] as UI
+[Auth\nРоли и доступ] as Auth
+[Booking\nБронирование] as Booking
+[RoomFund\nНомерной фонд] as Rooms
+[Guests\nРегистрация гостей] as Guests
+[Services\nДополнительные услуги] as Services
+[Billing\nРасчёт стоимости] as Billing
+[Housekeeping\nУборка и статусы] as Clean
+[Reports\nОтчёты] as Reports
+[database БД\nГостиница] as DB
+
+UI --> Auth
+UI --> Booking
+UI --> Guests
+UI --> Reports
+Booking --> Rooms : доступность / пересечения
+Booking --> Billing : тариф, скидки
+Booking --> Clean : статус prepare
+Guests --> Booking : заселение / выселение
+Guests --> Services : услуги
+Services --> Billing : стоимость услуг
+Billing --> Rooms : сезонный коэффициент
+Clean --> Rooms : статус CLEANING/FREE
+Reports --> Booking
+Reports --> Billing
+Reports --> Rooms
+Auth --> UI : проверка роли
+Booking --> DB
+Rooms --> DB
+Guests --> DB
+Billing --> DB
+Clean --> DB
+Reports --> DB
+note right of Auth
+  Администратор / Менеджер /
+  Служба уборки / Руководитель
+end note
+@enduml

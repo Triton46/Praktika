@@ -1,0 +1,2 @@
+# Внешние зависимости отсутствуют: используется только стандартная библиотека Python 3.10+.
+# sqlite3, dataclasses, decimal, http.server, unittest, argparse входят в поставку Python.

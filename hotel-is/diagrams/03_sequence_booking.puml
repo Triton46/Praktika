@@ -1,0 +1,32 @@
+@startuml
+title Последовательность бронирования номера
+
+actor "Гость" as Guest
+participant "Менеджер" as Manager
+participant "Модуль\nбронирования" as Booking
+participant "Модуль\nномерного фонда" as RoomFund
+participant "Модуль\nрасчётов" as Billing
+database "БД" as DB
+
+Guest -> Manager : Запрос на бронирование (даты, категория, гости)
+Manager -> Booking : searchAvailable(dates, category, guests)
+Booking -> RoomFund : getAvailableRooms(dates, category)
+RoomFund -> DB : SELECT номеров по статусу и датам
+DB --> RoomFund : список номеров
+RoomFund --> Booking : доступные номера
+Booking -> RoomFund : checkNoOverlap(roomId, dates)
+RoomFund --> Booking : пересечений нет
+
+alt номер доступен
+  Booking -> Billing : calculatePrice(tariff, season, discount, services)
+  Billing --> Booking : стоимость
+  Booking -> DB : INSERT бронирование (NEW)
+  Booking -> RoomFund : setStatus(roomId, BOOKED)
+  RoomFund --> Booking : статус обновлён
+  Booking --> Manager : бронирование подтверждено №...
+  Manager --> Guest : Подтверждение и стоимость
+else пересечение бронирований
+  Booking --> Manager : отказ (номер занят)
+  Manager --> Guest : Предложить другие даты/номера
+end
+@enduml

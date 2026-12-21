@@ -1,0 +1,23 @@
+@startuml
+title Диаграмма состояний номера
+
+[*] --> FREE : номер введён в фонд
+
+FREE --> BOOKED : создать бронирование
+BOOKED --> FREE : отмена бронирования
+BOOKED --> PREPARING : дата заселения наступила
+PREPARING --> OCCUPIED : заселение гостя
+PREPARING --> UNAVAILABLE : задержка уборки / поломка
+OCCUPIED --> CLEANING : выселение
+OCCUPIED --> PREPARING : переселение гостя
+CLEANING --> FREE : уборка завершена
+CLEANING --> UNAVAILABLE : задержка уборки
+UNAVAILABLE --> FREE : номер доступен после ремонта
+UNAVAILABLE --> PREPARING : номер освобождён досрочно
+
+note right of UNAVAILABLE
+  Ситуация: забронированный номер
+  временно недоступен — требуется
+  переселение гостя или новые даты
+end note
+@enduml

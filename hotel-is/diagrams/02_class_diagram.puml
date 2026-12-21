@@ -1,0 +1,126 @@
+@startuml
+title Диаграмма классов этапа проектирования
+
+class Room {
+  -number : string
+  -floor : int
+  -category : RoomCategory
+  -status : RoomStatus
+  -pricePerNight : decimal
+  +isAvailable(from, to) : bool
+  +changeStatus(newStatus) : void
+}
+
+class RoomCategory {
+  -name : string
+  -capacity : int
+  -amenities : string[]
+}
+
+enum RoomStatus {
+  FREE
+  BOOKED
+  PREPARING
+  OCCUPIED
+  CLEANING
+  UNAVAILABLE
+}
+
+class Guest {
+  -passport : string
+  -firstName : string
+  -lastName : string
+  -phone : string
+  +fullName() : string
+}
+
+class Booking {
+  -id : Guid
+  -checkIn : DateTime
+  -checkOut : DateTime
+  -guestsCount : int
+  -specialRequests : string
+  -status : BookingStatus
+  +overlaps(other) : bool
+  +cancel() : void
+  +extend(newDate) : void
+}
+
+enum BookingStatus {
+  NEW
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+class CheckIn {
+  -arrival : DateTime
+  -departure : DateTime
+  +register() : void
+}
+
+class AdditionalService {
+  -name : string
+  -price : decimal
+  -type : ServiceType
+}
+
+enum ServiceType {
+  MEAL
+  PARKING
+  LAUNDRY
+}
+
+class Tariff {
+  -baseRate : decimal
+  -seasonFactor : decimal
+  -discountPercent : decimal
+  -penalty : decimal
+}
+
+class Invoice {
+  -total : decimal
+  -nights : int
+  +calculate() : decimal
+  +pay() : void
+}
+
+class HousekeepingTask {
+  -room : Room
+  -scheduledAt : DateTime
+  -delayMinutes : int
+  +markDone() : void
+}
+
+class User {
+  -login : string
+  -role : Role
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  CLEANER
+  HEAD
+}
+
+class Report {
+  -period : DateTime
+  -type : ReportType
+  +build() : string
+}
+
+Room "1" --> "1" RoomCategory
+Room "1" --> "1" RoomStatus
+Booking "*" --> "1" Room
+Booking "*" --> "1..*" Guest
+Booking "1" --> "0..1" CheckIn
+Booking "*" --> "0..*" AdditionalService
+Booking "*" --> "1" Tariff
+Booking "1" --> "1" Invoice
+Room "1" --> "0..*" HousekeepingTask
+User "1" --> "1" Role
+Report ..> Booking
+Report ..> Invoice
+@enduml
